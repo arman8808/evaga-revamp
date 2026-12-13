@@ -1,0 +1,471 @@
+@import 'swiper/css';
+@import 'swiper/css/pagination';
+@import "./styles/tailwindComponents.css";
+/* Fonts loaded via next/font/google in layout.jsx (self-hosted) */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Eevagga brand tokens (single source of truth) ── */
+:root {
+  /* Surfaces */
+  --eev-ivory:      #F7F3EC;   /* site background */
+  --eev-warm-white: #FFFCF7;   /* card surfaces */
+  --eev-champagne:  #E8D9C7;   /* editorial section tints */
+  --eev-cream:      #E8D9C7;   /* alias → champagne */
+  --eev-surface:    #FFFFFF;   /* pure white */
+
+  /* Text */
+  --eev-ink:        #252522;   /* primary headings & body */
+  --eev-stone:      #77736D;   /* muted / secondary text */
+  --eev-muted:      #77736D;   /* alias → stone */
+
+  /* Brand */
+  --eev-forest:      #3A4A2E;   /* primary buttons / strong green */
+  --eev-forest-deep: #1E2A18;   /* admin sidebar / dark panel bg */
+  --eev-admin-bg:    #F0EDE8;   /* admin dashboard shell background */
+  --eev-olive:       #66705B;   /* secondary accents / eyebrows */
+  --eev-gold:        #B59A6A;   /* hairlines, icon detail only */
+
+  /* Borders */
+  --eev-line:       #DED7CB;   /* inputs / dividers */
+
+  /* States */
+  --eev-error:      #9F3932;
+  --eev-success:    #3E6950;
+}
+
+/* ── Theme B: Client "Warm" palette ── */
+[data-theme="warm"] {
+  /* Surfaces — more golden/honey-warm */
+  --eev-ivory:      #FAF0E0;
+  --eev-warm-white: #FFFDF4;
+  --eev-champagne:  #EDCF98;
+  --eev-cream:      #EDCF98;
+  --eev-surface:    #FFFFFF;
+
+  /* Text — warmer tones */
+  --eev-ink:        #1A180F;
+  --eev-stone:      #7A6B52;
+  --eev-muted:      #7A6B52;
+
+  /* Brand — deeper forest, richer gold */
+  --eev-forest:      #243A18;
+  --eev-forest-deep: #122008;
+  --eev-admin-bg:    #EDE8DF;
+  --eev-olive:       #8A7340;
+  --eev-gold:        #C69B3A;
+
+  /* Borders */
+  --eev-line:       #D9C49A;
+}
+
+/* ── Base typography ── */
+body {
+  margin: 0;
+  font-family: var(--font-manrope), 'Manrope', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: var(--eev-ink);
+  background-color: var(--eev-ivory);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-cormorant), 'Cormorant', Georgia, serif;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+p, label, strong, button {
+  font-family: var(--font-manrope), 'Manrope', system-ui, sans-serif;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
+}
+
+/* ── Toast (brand colors) ── */
+.Toastify__toast {
+  background-color: var(--eev-forest) !important;
+}
+.Toastify__progress-bar { color: white !important; font-weight: bold; }
+.Toastify__toast-theme--light.Toastify__toast--success { color: white !important; font-weight: bold; }
+.Toastify__toast-theme--light.Toastify__toast--warning { color: orange !important; font-weight: bold; }
+.Toastify__toast-theme--light.Toastify__toast--error  { color: rgb(255, 71, 58) !important; font-weight: bold; }
+.Toastify__close-button { color: white !important; }
+.Toastify__progress-bar-theme--light.Toastify__progress-bar--info,
+.Toastify__progress-bar-theme--light.Toastify__progress-bar--success,
+.Toastify__progress-bar-theme--light.Toastify__progress-bar--warning,
+.Toastify__progress-bar-theme--light.Toastify__progress-bar--error {
+  background-color: var(--eev-gold);
+}
+
+/* ── React Calendar ── */
+.react-calendar {
+  border: transparent !important;
+  outline: transparent !important;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  font-family: var(--font-manrope), system-ui, sans-serif;
+  width: 95% !important;
+}
+.react-calendar__navigation button {
+  background: transparent;
+  color: var(--eev-forest);
+  border: none;
+  font-size: 1.2em;
+  cursor: pointer;
+}
+.react-calendar__month-view__weekdays {
+  text-transform: uppercase;
+  font-size: 0.9em;
+  color: var(--eev-forest);
+}
+.react-calendar__tile {
+  background: #f8f9fa;
+  border-radius: 4px;
+  text-align: center;
+  padding: 10px;
+  font-size: 1em;
+}
+.react-calendar__tile--active {
+  background: var(--eev-forest) !important;
+  color: white;
+}
+.react-calendar__tile--now { color: var(--eev-forest) !important; }
+.react-calendar__tile:hover { background: var(--eev-champagne); }
+.react-calendar__month-view__days__day--weekend { color: inherit !important; }
+.blocked-date {
+  background-color: var(--eev-forest) !important;
+  color: white !important;
+  height: 3em; width: 3em;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto;
+}
+.react-calendar__navigation {
+  border-bottom: 1px solid var(--eev-line);
+  padding-bottom: 1px; margin-bottom: 1px;
+}
+
+/* ── Carousel dots ── */
+.alice-carousel__dots { margin-top: 0px !important; }
+
+/* ── Radio inputs ── */
+input[type="radio"]:hover { border-color: rgba(117,117,117,0.8); }
+input[type="radio"] {
+  -webkit-appearance: none; appearance: none;
+  width: 20px; height: 20px;
+  border: 2px solid rgba(117,117,117,0.8);
+  border-radius: 50%; margin-right: 10px;
+  display: inline-block; position: relative;
+}
+input[type="radio"]:checked::before {
+  content: "";
+  position: absolute; top: 2.5px; left: 2.5px;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background-color: rgba(117,117,117,0.8);
+}
+
+textarea { resize: none; scrollbar-width: 0; }
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+input[type="number"] { -moz-appearance: textfield; }
+
+/* ── Scrollbar utilities ── */
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* ══════════════════════════════════════════════
+   EEVAGGA MICRO-INTERACTIONS
+   Apply these classes directly to elements.
+   ══════════════════════════════════════════════ */
+
+/* 1. ARROW NUDGE
+   Wrap the arrow character in <span class="eev-arrow"> inside any button/link.
+   The arrow slides right on parent hover. */
+.eev-arrow {
+  display: inline-block;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+*:hover > .eev-arrow,
+.group:hover .eev-arrow,
+a:hover .eev-arrow,
+button:hover .eev-arrow {
+  transform: translateX(5px);
+}
+
+/* 2. UNDERLINE DRAW
+   Add to <a> or <Link>. A 1px line slides in from the left on hover.
+   .eev-ul-gold  → gold colour
+   .eev-ul-ivory → ivory (for dark backgrounds) */
+.eev-ul,
+.eev-ul-gold,
+.eev-ul-ivory {
+  position: relative;
+  text-decoration: none;
+}
+.eev-ul::after,
+.eev-ul-gold::after,
+.eev-ul-ivory::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  transition: width 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.eev-ul::after       { background: var(--eev-forest); }
+.eev-ul-gold::after  { background: var(--eev-gold); }
+.eev-ul-ivory::after { background: var(--eev-ivory); }
+.eev-ul:hover::after,
+.eev-ul-gold:hover::after,
+.eev-ul-ivory:hover::after { width: 100%; }
+
+/* 3. SHIMMER FILL
+   Add to any button. A light wash sweeps left→right on hover.
+   Works on both forest-bg and outline buttons. */
+.eev-shimmer {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.eev-shimmer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.09);
+  transform: translateX(-101%);
+  transition: transform 0.38s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 0;
+  pointer-events: none;
+}
+.eev-shimmer:hover::before { transform: translateX(0); }
+.eev-shimmer > * { position: relative; z-index: 1; }
+
+/* 4. IMAGE ZOOM
+   Wrap any image container with this class.
+   The img/div inside scales smoothly on hover. */
+.eev-zoom {
+  overflow: hidden;
+}
+.eev-zoom img,
+.eev-zoom .eev-zoom-target {
+  transition: transform 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              filter 0.55s ease;
+  will-change: transform;
+}
+.eev-zoom:hover img,
+.eev-zoom:hover .eev-zoom-target {
+  transform: scale(1.045);
+}
+
+/* 5. CARD LIFT
+   Add to any card wrapper. Gives a subtle shadow + y-shift on hover. */
+.eev-lift {
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.25s ease;
+}
+.eev-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 28px rgba(37, 37, 34, 0.09);
+}
+
+/* 6. GOLD DIAMOND PULSE
+   Add to any ◆ accent span. It pulses gold on parent hover. */
+.eev-diamond {
+  display: inline-block;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+.group:hover .eev-diamond,
+*:hover > .eev-diamond {
+  transform: scale(1.35) rotate(15deg);
+  color: var(--eev-gold);
+}
+
+/* 7. FOCUS RING (forms)
+   Replaces browser default outline with a clean brand ring. */
+.eev-focus:focus,
+.eev-focus:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--eev-ivory), 0 0 0 4px var(--eev-forest);
+}
+
+/* ── Filter checkbox (brand) ── */
+.filtercheckbox input[type="checkbox"] {
+  appearance: none;
+  width: 14px; height: 14px;
+  border: 2px solid var(--eev-forest);
+  border-radius: 4px; outline: none; cursor: pointer;
+  position: relative; background-color: transparent;
+}
+.filtercheckbox input[type="checkbox"]:checked { border-color: var(--eev-forest); }
+.filtercheckbox input[type="checkbox"]:checked::after {
+  content: "";
+  width: 6px; height: 8px;
+  border: solid var(--eev-forest);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  position: absolute; top: 0px; left: 2px;
+}
+
+/* ── Address radio (brand) ── */
+.selectAddress input[type="radio"]:hover { border-color: var(--eev-forest) !important; }
+.selectAddress input[type="radio"] {
+  -webkit-appearance: none; appearance: none;
+  width: 20px; height: 20px;
+  border: 2px solid var(--eev-forest) !important;
+  border-radius: 50%; margin-right: 10px;
+  display: inline-block; position: relative;
+}
+.selectAddress input[type="radio"]:checked::before {
+  content: "";
+  position: absolute; top: 2.5px; left: 2.5px;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background-color: var(--eev-forest) !important;
+}
+
+/* ── Custom radio/checkbox (gold accent) ── */
+.customRadio:hover { border-color: var(--eev-gold) !important; }
+.customRadio {
+  -webkit-appearance: none; appearance: none;
+  width: 20px; height: 20px;
+  border: 2px solid var(--eev-gold) !important;
+  border-radius: 50%; margin-right: 10px;
+  display: inline-block; position: relative;
+}
+.customRadio:checked::before {
+  content: "";
+  position: absolute; top: 2.5px; left: 2.5px;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background-color: var(--eev-gold) !important;
+}
+.customCheckbox:hover { border-color: var(--eev-gold) !important; }
+.customCheckbox {
+  -webkit-appearance: none; appearance: none;
+  width: 20px; height: 20px;
+  border: 2px solid var(--eev-gold) !important;
+  border-radius: 4px; margin-right: 10px;
+  display: inline-block; position: relative;
+}
+.customCheckbox:checked::before {
+  content: "";
+  position: absolute; top: 3px; left: 6px;
+  width: 6px; height: 12px;
+  border: solid var(--eev-gold) !important;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* ── Terms list ── */
+.terms-conditions ul { list-style-type: disc; padding-left: 1.5rem; margin-top: 0.5rem; }
+.terms-conditions li { margin-bottom: 0.5rem; }
+
+/* ── Custom scrollbar ── */
+.custom-scrollbar::-webkit-scrollbar { width: 5px !important; }
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--eev-forest);
+  border-radius: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover { background: var(--eev-olive); }
+.custom-scrollbar::-webkit-scrollbar-track { background: var(--eev-champagne); border-radius: 10px; }
+.custom-scrollbar { scrollbar-width: thin; scrollbar-color: var(--eev-forest) var(--eev-champagne); }
+
+/* ── Quill editor ── */
+.quill-container { min-height: 100px; max-height: 300px; overflow-y: auto; margin-bottom: 1rem; }
+.ql-editor { background-color: #7575751A !important; }
+
+/* ── Sub heading (legacy, remapped) ── */
+.sub_heading {
+  font-size: 1.5rem;
+  color: var(--eev-ink);
+  font-weight: 600;
+  font-family: var(--font-manrope), system-ui, sans-serif;
+  line-height: 1.6;
+}
+@media only screen and (max-width: 768px) {
+  .sub_heading { font-size: 1rem; line-height: 1.4; }
+}
+
+/* ── Horizontal scroll ── */
+.horizontal-scroll-container {
+  display: flex; overflow-x: scroll; padding: 10px; cursor: grab; scrollbar-width: none;
+}
+.horizontal-scroll-container::-webkit-scrollbar { display: none; }
+
+/* ── Lazy load image transition ── */
+.lazy-load-image-loaded { animation: lazyBlurTransition 0.6s ease-out forwards; }
+@keyframes lazyBlurTransition {
+  from { filter: blur(3px) brightness(0.9); }
+  to   { filter: blur(0) brightness(1); }
+}
+.lazy-load-image-wrapper { width: 100%; height: 100%; }
+
+/* ── Pulse animation ── */
+@keyframes pulse { 0%,100% { opacity: 0.6; } 50% { opacity: 1; } }
+.animate-pulse { animation: pulse 1.5s infinite; }
+
+/* ── Font helpers ── */
+.font-playfair   { font-family: var(--font-playfair), serif; }
+.font-cormorant  { font-family: var(--font-cormorant), Georgia, serif; }
+.font-manrope    { font-family: var(--font-manrope), system-ui, sans-serif; }
+
+/* ── Blog rich-text styles ── */
+.blog-content h1,.blog-content h2,.blog-content h3,
+.blog-content h4,.blog-content h5,.blog-content h6 {
+  font-family: var(--font-cormorant), Georgia, serif;
+  color: var(--eev-ink);
+  font-weight: 600;
+  line-height: 1.3;
+  margin-top: 2em; margin-bottom: 0.6em;
+}
+.blog-content h1 { font-size: 2rem; }
+.blog-content h2 { font-size: 1.6rem; }
+.blog-content h3 { font-size: 1.3rem; }
+.blog-content h4 { font-size: 1.1rem; }
+.blog-content p  { color: var(--eev-stone); line-height: 1.85; margin-bottom: 1.2em; }
+.blog-content a  {
+  color: var(--eev-forest);
+  text-decoration: none; font-weight: 500;
+  border-bottom: 1px solid transparent; transition: border-color 0.2s;
+}
+.blog-content a:hover { border-bottom-color: var(--eev-forest); }
+.blog-content strong, .blog-content b { color: var(--eev-ink); font-weight: 600; }
+.blog-content img {
+  max-width: 100%; height: auto; border-radius: 4px;
+  border: 1px solid var(--eev-line);
+  margin: 1.5em auto; display: block;
+}
+.blog-content ul,.blog-content ol {
+  color: var(--eev-stone); padding-left: 1.5rem;
+  margin-bottom: 1.2em; line-height: 1.85;
+}
+.blog-content ul { list-style-type: disc; }
+.blog-content ol { list-style-type: decimal; }
+.blog-content li { margin-bottom: 0.4em; }
+.blog-content blockquote {
+  border-left: 3px solid var(--eev-gold);
+  margin: 1.5em 0; padding: 0.75em 1.25em;
+  background: var(--eev-champagne);
+  border-radius: 0 4px 4px 0;
+  color: var(--eev-stone); font-style: italic;
+}
+.blog-content blockquote p { margin-bottom: 0; }
+.blog-content hr { border: none; border-top: 1px solid var(--eev-line); margin: 2em 0; }
+.blog-content code {
+  background: var(--eev-champagne); color: var(--eev-forest);
+  font-size: 0.88em; padding: 0.15em 0.4em; border-radius: 4px;
+}
+.blog-content pre {
+  background: #1e1e2e; color: #cdd6f4;
+  padding: 1.2em 1.5em; border-radius: 4px;
+  overflow-x: auto; margin: 1.5em 0; font-size: 0.88em;
+}
+.blog-content pre code { background: none; color: inherit; padding: 0; }
+
+/* ── Smooth scroll ── */
+html { scroll-behavior: smooth; }
