@@ -110,6 +110,12 @@ const commonApis = {
     }),
   deleteTestimonial: (id) =>
     apiService.delete(apiEndpoints.common.deleteTestimonial(id)),
+  submitContactUs: (formdata) =>
+    apiService.post(apiEndpoints.common.submitContactUs, formdata),
+  getAllContactUs: (queryParams) =>
+    apiService.get(apiEndpoints.common.getAllContactUs, queryParams),
+  markContactAsRead: (id) =>
+    apiService.patch(apiEndpoints.common.markContactAsRead(id)),
 };
 
 export default commonApis;

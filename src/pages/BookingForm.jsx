@@ -243,10 +243,21 @@ const BookingForm = ({ defaultCategory = null, defaultLocation = "", defaultEven
                 IconComponent={ExpandMore}
                 sx={fieldSx}
               >
-                <MenuItem value="Birthdays">Birthdays</MenuItem>
-                <MenuItem value="Baby Showers">Baby Showers</MenuItem>
-                <MenuItem value="House Warming">House Warming</MenuItem>
-                <MenuItem value="Corporate">Corporate</MenuItem>
+                <MenuItem value="Baby Shower">Baby Shower</MenuItem>
+                <MenuItem value="Naming Ceremony">Naming Ceremony</MenuItem>
+                <MenuItem value="Annaprashan / First Feeding">Annaprashan / First Feeding</MenuItem>
+                <MenuItem value="First Birthday">First Birthday</MenuItem>
+                <MenuItem value="Kids Birthday">Kids Birthday</MenuItem>
+                <MenuItem value="Milestone Birthday">Milestone Birthday</MenuItem>
+                <MenuItem value="Adult Birthday">Adult Birthday</MenuItem>
+                <MenuItem value="Housewarming">Housewarming</MenuItem>
+                <MenuItem value="Engagement">Engagement</MenuItem>
+                <MenuItem value="Wedding">Wedding</MenuItem>
+                <MenuItem value="Wedding Anniversary">Wedding Anniversary</MenuItem>
+                <MenuItem value="Vow Renewal">Vow Renewal</MenuItem>
+                <MenuItem value="Baptism / Holy Communion">Baptism / Holy Communion</MenuItem>
+                <MenuItem value="Half Saree Ceremony">Half Saree Ceremony</MenuItem>
+                <MenuItem value="Cultural Milestone">Cultural Milestone</MenuItem>
                 <MenuItem value="Others">Others</MenuItem>
               </Select>
             </FormControl>

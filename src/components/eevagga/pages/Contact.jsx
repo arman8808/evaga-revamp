@@ -3,6 +3,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { PageHeader } from '../index';
 import { companyDetails } from '../../../utils/companyDetails';
+import commonApis from '../../../services/commonApis';
 
 const fieldSx = {
   width: '100%',
@@ -51,12 +52,29 @@ function Field({ label, id, type = 'text', required, value, onChange, as: Tag = 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', phone: '', email: '', occasion: '', message: '' });
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
 
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSubmitted(true);
+    setLoading(true);
+    setError('');
+    try {
+      await commonApis.submitContactUs({
+        name: form.name,
+        phone: form.phone,
+        email: form.email,
+        occasion: form.occasion,
+        message: form.message,
+      });
+      setSubmitted(true);
+    } catch (err) {
+      setError('Something went wrong. Please try again or call us directly.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -145,11 +163,16 @@ export default function Contact() {
                 </div>
                 <Field label="Tell us more (optional)" id="message" as="textarea" rows={4} value={form.message} onChange={set('message')} />
 
+                {error && (
+                  <p className="text-[12px] text-red-500 text-center">{error}</p>
+                )}
+
                 <button
                   type="submit"
-                  className="w-full bg-[var(--eev-forest)] px-6 py-4 text-[11px] uppercase tracking-[0.18em] text-[var(--eev-ivory)] hover:opacity-90 transition-opacity"
+                  disabled={loading}
+                  className="w-full bg-[var(--eev-forest)] px-6 py-4 text-[11px] uppercase tracking-[0.18em] text-[var(--eev-ivory)] hover:opacity-90 transition-opacity disabled:opacity-60 disabled:cursor-not-allowed"
                 >
-                  Send message →
+                  {loading ? 'Sending…' : 'Send message →'}
                 </button>
                 <p className="text-[11px] text-[var(--eev-muted)] text-center">
                   Or call us directly —{' '}

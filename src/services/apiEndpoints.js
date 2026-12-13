@@ -159,6 +159,9 @@ const apiEndpoints = {
     updateTestimonial: (id) => `testimonials/update-testimonial/${id}`,
     deleteTestimonial: (id) => `testimonials/delete-testimonial/${id}`,
     getEventServicePageByPath: "event-services/page",
+    submitContactUs: "contactUs/submit",
+    getAllContactUs: "contactUs/admin/all",
+    markContactAsRead: (id) => `contactUs/admin/${id}/read`,
   },
   admin: {
     register: "admin/registerAdmin",
