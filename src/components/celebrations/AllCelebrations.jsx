@@ -4,12 +4,32 @@ import Link from 'next/link';
 import { PageHeader, CollectionCard, SectionHeader, CTASection } from '../eevagga';
 import { collections as staticCollections } from '../../data/celebrations';
 import sitePageApi from '../../services/sitePageApi';
+import commonApis from '../../services/commonApis';
+
+const BASE_URL = process.env.NEXT_PUBLIC_API_Aws_Image_BASE_URL || '';
 
 export default function AllCelebrations() {
   const [db, setDb] = useState(null);
+  const [imageMap, setImageMap] = useState({});
+
   useEffect(() => {
     sitePageApi.getPage('celebrations')
       .then(r => { if (r?.success && r.data) setDb(r.data); })
+      .catch(() => {});
+
+    commonApis.getCollectionBanners()
+      .then(res => {
+        const banners = res?.data?.banners || [];
+        const map = {};
+        banners.forEach(b => {
+          if (b.categoryId && b.BannerUrl) {
+            map[b.categoryId] = b.BannerUrl.startsWith('http')
+              ? b.BannerUrl
+              : BASE_URL + b.BannerUrl;
+          }
+        });
+        setImageMap(map);
+      })
       .catch(() => {});
   }, []);
 
@@ -41,6 +61,7 @@ export default function AllCelebrations() {
               eyebrow={col.eyebrow}
               title={col.title}
               description={col.description}
+              image={imageMap[col.slug] || null}
             />
           ))}
         </div>

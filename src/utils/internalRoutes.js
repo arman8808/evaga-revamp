@@ -14,7 +14,7 @@ export const internalRoutes = {
   eevaggaWay:          "/the-eevagga-way",
   plan:                "/plan",
   contact:             "/contact",
-  reviews:             "/reviews",
+  reviews:             "/testimonials",
   faqs:                "/faqs",
   journal:             "/journal",
   SinglePackage: "/package",

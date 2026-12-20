@@ -27,6 +27,8 @@ const RealStories = () => {
   };
 
 
+  if (!getTestimonialsForUserApi.loading && hasFetched && stories.length === 0) return null;
+
   return (
     <section className="py-16 px-4 sm:px-6 lg:px-8 bg-[#fffbf0]">
       <div className="max-w-7xl mx-auto">
@@ -89,11 +91,7 @@ const RealStories = () => {
                   >
                     <div className="relative h-64 overflow-hidden">
                       <img
-                        src={
-                          story.image
-                            ? process.env.NEXT_PUBLIC_API_Aws_Image_BASE_URL + story.image
-                            : '/service-pages/birthday-gallery-1.png'
-                        }
+                        src={story.image || '/service-pages/birthday-gallery-1.png'}
                         alt={story.title}
                         loading="lazy"
                         decoding="async"
@@ -114,9 +112,7 @@ const RealStories = () => {
                     </div>
                   </div>
                 ))
-              : (
-                  <p className="text-center py-10 text-gray-500 w-full">No stories found.</p>
-                )}
+              : null}
           </div>
         </div>
       </div>

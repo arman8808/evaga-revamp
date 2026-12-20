@@ -11,12 +11,12 @@ export default function CollectionCard({ href, image, eyebrow, title, descriptio
   return (
     <Link href={href} className="group block">
       {/* Image — 3:4 aspect ratio */}
-      <div className="relative overflow-hidden aspect-[3/4] bg-[var(--eev-champagne)] mb-4">
+      <div className="relative overflow-hidden rounded-2xl aspect-[3/4] bg-[var(--eev-champagne)] mb-5 shadow-sm group-hover:shadow-lg transition-shadow duration-500">
         {image ? (
           <img
             src={image}
             alt={title}
-            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.06]"
             loading="lazy"
           />
         ) : (
@@ -24,8 +24,10 @@ export default function CollectionCard({ href, image, eyebrow, title, descriptio
             <span className="text-[var(--eev-stone)] text-xs uppercase tracking-widest">{eyebrow}</span>
           </div>
         )}
+        {/* Bottom gradient */}
+        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/30 to-transparent" />
         {/* Hover overlay */}
-        <div className="absolute inset-0 bg-[var(--eev-forest)]/0 group-hover:bg-[var(--eev-forest)]/10 transition-colors duration-300" />
+        <div className="absolute inset-0 bg-[var(--eev-forest)]/0 group-hover:bg-[var(--eev-forest)]/8 transition-colors duration-500" />
       </div>
 
       {/* Text */}

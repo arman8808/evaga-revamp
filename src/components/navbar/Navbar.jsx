@@ -105,21 +105,21 @@ function Navbar() {
     { name: "Journal",   path: internalRoutes.journal },
   ];
 
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 10);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   return (
     <nav
-      className="bg-[var(--eev-ivory)] w-full z-50 border-b border-[var(--eev-line)] relative"
-      style={{ position: "sticky", top: 0 }}
+      className={`w-full z-50 border-b transition-all duration-300 sticky top-0 ${
+        scrolled
+          ? 'bg-[var(--eev-ivory)]/95 backdrop-blur-md border-[var(--eev-line)]'
+          : 'bg-[var(--eev-ivory)] border-[var(--eev-line)]'
+      }`}
     >
-      {/* Announcement bar */}
-      <div className="bg-[var(--eev-forest)] text-center py-2 px-4">
-        <Link
-          href="/booking-form"
-          className="text-[11px] uppercase tracking-[0.18em] text-[var(--eev-ivory)]/80 hover:text-[var(--eev-ivory)] transition-colors"
-        >
-          Celebrations for life's most meaningful moments &nbsp;·&nbsp; Plan with Eevagga →
-        </Link>
-      </div>
-
       <div className="max-w-[1200px] mx-auto px-5 md:px-8 h-[4.5rem] flex items-center justify-between gap-6">
 
         {/* ── Logo ── */}
@@ -127,8 +127,8 @@ function Navbar() {
           <span className="block text-[17px] tracking-[0.28em] text-[var(--eev-ink)]" style={serif}>
             EEVAGGA
           </span>
-          <span className="mt-1 hidden text-[9px] uppercase tracking-[0.18em] text-[var(--eev-muted)] sm:block">
-            A celebration brand you can trust
+          <span className="mt-0.5 hidden text-[8.5px] uppercase tracking-[0.22em] text-[var(--eev-muted)] sm:block">
+            Bengaluru · Celebration Brand
           </span>
         </Link>
 
@@ -281,7 +281,7 @@ function Navbar() {
             >
               {/* Mobile header */}
               <div className="h-[4.5rem] px-5 flex items-center justify-between border-b border-[var(--eev-line)]">
-                <span className="text-[16px] tracking-[0.28em] text-[var(--eev-ink)]" style={serif}>EEVAGGA</span>
+                <span className="text-[16px] tracking-[0.3em] text-[var(--eev-ink)]" style={serif}>EEVAGGA</span>
                 <button onClick={toggleMenu} className="text-[var(--eev-muted)] hover:text-[var(--eev-ink)]">
                   <FaTimes size={20} />
                 </button>

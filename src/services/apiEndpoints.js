@@ -100,6 +100,7 @@ const apiEndpoints = {
     getUserBanner: () => "banner/get-user-banner",
     getVendorBanner: () => "banner/get-vendor-banner",
     getOurServicesBanner: () => "banner/get-getOurServicesBanners",
+    getCollectionBanners: () => "banner/get-collection-banners",
     getAbout1banner: () => "banner/get-getAboutUsBanners",
     getAbout2banner: () => "banner/get-getAbout2Banners",
     addBanner: "banner/add-banner",

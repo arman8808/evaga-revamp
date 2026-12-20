@@ -164,7 +164,7 @@ export default function Contact() {
                 <Field label="Tell us more (optional)" id="message" as="textarea" rows={4} value={form.message} onChange={set('message')} />
 
                 {error && (
-                  <p className="text-[12px] text-red-500 text-center">{error}</p>
+                  <p className="text-[12px] text-[var(--eev-error,#c0392b)] text-center">{error}</p>
                 )}
 
                 <button

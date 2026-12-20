@@ -1,72 +1,34 @@
 'use client';
 import { useState, useEffect } from 'react';
-import { PageHeader, CTASection, SectionHeader } from '../index';
-import sitePageApi from '../../../services/sitePageApi';
+import Link from 'next/link';
 import commonApis from '../../../services/commonApis';
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_Aws_Image_BASE_URL || '';
 
-const STATIC_GRID = [
-  '/service-pages/birthday-gallery-1.png',
-  '/service-pages/birthday-gallery-2.png',
-  '/service-pages/baby-shower-gallery-1.png',
-  '/service-pages/birthday-gallery-3.png',
-  '/service-pages/house-warming-hero.png',
-  '/service-pages/house-warming-gallery-1.png',
-  '/service-pages/birthday-gallery-4.png',
-  '/service-pages/birthday-hero.png',
-];
+const serif = { fontFamily: 'var(--font-cormorant), Georgia, serif' };
 
-function WorkGallery() {
-  const [items, setItems] = useState(null);
-
-  useEffect(() => {
-    commonApis.getGalleryForUser()
-      .then((res) => {
-        const list = res?.galleries || res?.data || [];
-        setItems(list.filter((g) => g?.originalImage));
-      })
-      .catch(() => setItems([]));
-  }, []);
-
-  const srcs = items && items.length >= 4
-    ? items.slice(0, 12).map((g) => ({
-        src: g.originalImage.startsWith('http') ? g.originalImage : BASE_URL + g.originalImage,
-        alt: g.altText || 'Celebration by Eevagga',
-      }))
-    : STATIC_GRID.map((s) => ({ src: s, alt: 'Celebration by Eevagga' }));
-
+function Eyebrow({ children }) {
   return (
-    <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-      {srcs.map(({ src, alt }, i) => (
-        <div key={i} className="aspect-[3/4] overflow-hidden bg-[var(--eev-champagne)]">
-          <img
-            src={src}
-            alt={alt}
-            loading="lazy"
-            className="h-full w-full object-cover hover:scale-[1.04] transition-transform duration-500"
-            onError={(e) => {
-              if (!e.currentTarget.dataset.fallback) {
-                e.currentTarget.dataset.fallback = '1';
-                e.currentTarget.src = STATIC_GRID[i % STATIC_GRID.length];
-              }
-            }}
-          />
-        </div>
-      ))}
-    </div>
+    <p className="text-[10px] uppercase tracking-[0.26em] text-[var(--eev-gold)]">{children}</p>
   );
 }
 
+const stats = [
+  { n: '1,200+', label: 'Celebrations planned' },
+  { n: '5★',     label: 'Average family review' },
+  { n: '17',     label: 'Occasions we serve' },
+  { n: '5+',     label: 'Years in Bengaluru' },
+];
+
 const categories = [
-  { label: 'Baby Showers', count: '80+' },
-  { label: 'First Birthdays', count: '120+' },
-  { label: 'Kids\' Birthdays', count: '350+' },
+  { label: 'Baby Showers',        count: '80+' },
+  { label: 'First Birthdays',     count: '120+' },
+  { label: 'Kids\' Birthdays',    count: '350+' },
   { label: 'Milestone Birthdays', count: '90+' },
-  { label: 'Faith Ceremonies', count: '60+' },
-  { label: 'Housewarmings', count: '75+' },
-  { label: 'Engagements', count: '40+' },
-  { label: 'Anniversaries', count: '55+' },
+  { label: 'Faith Ceremonies',    count: '60+' },
+  { label: 'Housewarmings',       count: '75+' },
+  { label: 'Engagements',         count: '40+' },
+  { label: 'Anniversaries',       count: '55+' },
 ];
 
 const testimonials = [
@@ -87,77 +49,166 @@ const testimonials = [
   },
 ];
 
-export default function OurWork() {
-  const [db, setDb] = useState(null);
+function WorkGallery() {
+  const [items, setItems] = useState(undefined); // undefined = loading
+
   useEffect(() => {
-    sitePageApi.getPage('our-work')
-      .then(r => { if (r?.success && r.data) setDb(r.data); })
-      .catch(() => {});
+    commonApis.getGalleryForUser()
+      .then((res) => {
+        const list = res?.data?.data || res?.data?.galleries || [];
+        setItems(
+          list.filter((g) => {
+            if (!g?.originalImage) return false;
+            // skip old S3 URLs — only keep ImageKit or relative paths
+            if (g.originalImage.includes('s3.amazonaws.com')) return false;
+            return true;
+          })
+        );
+      })
+      .catch(() => setItems([]));
   }, []);
 
-  const header  = db?.header || {};
-  const stats   = db?.stats?.length       ? db.stats       : [{ n: '1,200+', label: 'Celebrations planned' }, { n: '5★', label: 'Average family review' }, { n: '17', label: 'Occasions we serve' }, { n: '5+', label: 'Years in Bengaluru' }];
-  const cats    = db?.categories?.length  ? db.categories  : categories;
-  const testi   = db?.testimonials?.length ? db.testimonials : testimonials;
+  // Loading state
+  if (items === undefined) {
+    return (
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+        {Array.from({ length: 8 }).map((_, i) => (
+          <div key={i} className="aspect-[3/4] rounded-2xl bg-[var(--eev-champagne)] animate-pulse" />
+        ))}
+      </div>
+    );
+  }
+
+  // No images yet — clean placeholder, not static fallback
+  if (items.length < 4) {
+    return (
+      <div className="border border-dashed border-[var(--eev-line)] rounded-sm py-20 text-center">
+        <p className="text-[13px] text-[var(--eev-muted)]">Our gallery is being curated.</p>
+        <p className="mt-1 text-[12px] text-[var(--eev-stone)]">New celebration photographs will appear here shortly.</p>
+      </div>
+    );
+  }
+
+  const srcs = items.slice(0, 12).map((g) => ({
+    src: g.originalImage.startsWith('http') ? g.originalImage : BASE_URL + g.originalImage,
+    alt: g.altText || 'Celebration by Eevagga',
+    category: g.category || '',
+  }));
 
   return (
+    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+      {srcs.map(({ src, alt, category }, i) => (
+        <figure key={i} className="group overflow-hidden rounded-2xl bg-[var(--eev-champagne)] shadow-sm hover:shadow-lg transition-shadow duration-500">
+          <div className="aspect-[3/4] overflow-hidden rounded-2xl">
+            <img
+              src={src}
+              alt={alt}
+              loading="lazy"
+              className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.06]"
+            />
+          </div>
+          {category && (
+            <figcaption className="mt-2 px-1 text-[10px] uppercase tracking-[0.18em] text-[var(--eev-muted)]">
+              {category}
+            </figcaption>
+          )}
+        </figure>
+      ))}
+    </div>
+  );
+}
+
+export default function OurWork() {
+  return (
     <>
-      <PageHeader
-        eyebrow={header.eyebrow || "Eevagga · Our Work"}
-        title={header.title || "1,200 celebrations. Each one remembered."}
-        subtitle={header.subtitle || "A look at some of the celebrations we have had the privilege of planning — across Bengaluru, across occasions, across families."}
-      />
-
-      {/* Stats strip */}
+      {/* ── HERO ── */}
       <section className="border-b border-[var(--eev-line)]">
-        <div className="max-w-5xl mx-auto px-5 md:px-10 py-10 grid grid-cols-2 md:grid-cols-4 gap-0 divide-x divide-[var(--eev-line)]">
+        <div className="mx-auto max-w-[1280px] px-5 py-24 md:px-8 md:py-32">
+          <Eyebrow>Eevagga · Our Work</Eyebrow>
+          <h1
+            className="mt-5 text-[clamp(2.6rem,5vw,4.2rem)] font-normal leading-[1.1] max-w-2xl"
+            style={serif}
+          >
+            1,200 celebrations.<br />Each one remembered.
+          </h1>
+          <p className="mt-6 max-w-lg text-[16px] leading-[1.8] text-[var(--eev-muted)]">
+            A look at some of the celebrations we have had the privilege of planning — across Bengaluru, across occasions, across families.
+          </p>
+        </div>
+      </section>
+
+      {/* ── STATS STRIP ── */}
+      <section className="border-b border-[var(--eev-line)]">
+        <div className="mx-auto max-w-[1280px] grid grid-cols-2 md:grid-cols-4 divide-x divide-[var(--eev-line)]">
           {stats.map(({ n, label }) => (
-            <div key={label} className="text-center px-6 py-2">
-              <p
-                className="text-3xl text-[var(--eev-ink)]"
-                style={{ fontFamily: 'var(--font-cormorant), Georgia, serif' }}
-              >
-                {n}
-              </p>
-              <p className="text-[11px] uppercase tracking-[0.14em] text-[var(--eev-muted)] mt-1">{label}</p>
+            <div key={label} className="px-8 py-10 text-center">
+              <p className="text-[2.4rem] font-light leading-none text-[var(--eev-ink)]" style={serif}>{n}</p>
+              <p className="mt-2 text-[10px] uppercase tracking-[0.2em] text-[var(--eev-muted)]">{label}</p>
             </div>
           ))}
         </div>
       </section>
 
-      {/* By occasion */}
-      <section className="px-5 md:px-10 py-16 max-w-5xl mx-auto">
-        <SectionHeader eyebrow="By occasion" title="Across every kind of celebration." className="mb-10" />
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          {cats.map(({ label, count }) => (
-            <div
-              key={label}
-              className="border border-[var(--eev-line)] p-5 hover:border-[var(--eev-gold)] transition-colors"
-            >
-              <p
-                className="text-2xl text-[var(--eev-ink)] mb-1"
-                style={{ fontFamily: 'var(--font-cormorant), Georgia, serif' }}
+      {/* ── BY OCCASION ── */}
+      <section className="border-b border-[var(--eev-line)]">
+        <div className="mx-auto max-w-[1280px] px-5 py-24 md:px-8 md:py-32">
+          <div className="mb-12">
+            <Eyebrow>By occasion</Eyebrow>
+            <h2 className="mt-4 text-[clamp(2rem,3.5vw,2.8rem)] font-normal leading-tight" style={serif}>
+              Across every kind<br className="hidden sm:block" /> of celebration.
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-[var(--eev-line)]">
+            {categories.map(({ label, count }) => (
+              <div
+                key={label}
+                className="bg-[var(--eev-ivory)] px-6 py-8 hover:bg-white transition-colors duration-200"
               >
-                {count}
-              </p>
-              <p className="text-[12px] text-[var(--eev-stone)]">{label}</p>
-            </div>
-          ))}
+                <p className="text-[2rem] font-light leading-none text-[var(--eev-ink)]" style={serif}>{count}</p>
+                <p className="mt-3 text-[12px] text-[var(--eev-stone)]">{label}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section className="bg-[var(--eev-champagne)] px-5 md:px-10 py-16">
-        <div className="max-w-5xl mx-auto">
-          <SectionHeader eyebrow="What families say" title="In their own words." center className="mb-12" />
-          <div className="grid md:grid-cols-3 gap-6">
-            {testi.map(({ quote, name, occasion }) => (
-              <div key={name} className="bg-[var(--eev-surface)] p-6 space-y-4">
-                <p className="text-[var(--eev-gold)] text-xl leading-none">"</p>
-                <p className="text-sm text-[var(--eev-stone)] leading-relaxed italic">{quote}</p>
-                <div className="pt-2 border-t border-[var(--eev-line)]">
-                  <p className="text-[13px] text-[var(--eev-ink)] font-medium">{name}</p>
-                  <p className="text-[11px] uppercase tracking-[0.12em] text-[var(--eev-muted)] mt-0.5">{occasion}</p>
+      {/* ── GALLERY ── */}
+      <section className="border-b border-[var(--eev-line)]">
+        <div className="mx-auto max-w-[1280px] px-5 py-24 md:px-8 md:py-32">
+          <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <Eyebrow>Our work</Eyebrow>
+              <h2 className="mt-4 text-[clamp(2rem,3.5vw,2.8rem)] font-normal leading-tight" style={serif}>
+                Celebrations we've<br className="hidden sm:block" /> loved creating.
+              </h2>
+            </div>
+          </div>
+          <WorkGallery />
+          <p className="mt-8 text-[11px] uppercase tracking-[0.14em] text-[var(--eev-muted)] text-center">
+            Photographs shared with family permission
+          </p>
+        </div>
+      </section>
+
+      {/* ── TESTIMONIALS ── */}
+      <section className="border-b border-[var(--eev-line)] bg-[var(--eev-champagne)]">
+        <div className="mx-auto max-w-[1280px] px-5 py-24 md:px-8 md:py-32">
+          <div className="mb-14 text-center">
+            <Eyebrow>What families say</Eyebrow>
+            <h2 className="mt-4 text-[clamp(2rem,3.5vw,2.8rem)] font-normal leading-tight" style={serif}>
+              In their own words.
+            </h2>
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-3">
+            {testimonials.map(({ quote, name, occasion }) => (
+              <div key={name} className="bg-[var(--eev-ivory)] p-8 flex flex-col">
+                <p className="text-[var(--eev-gold)] text-[2rem] leading-none" style={serif}>"</p>
+                <p className="mt-4 text-[14px] leading-[1.9] text-[var(--eev-stone)] italic flex-1">{quote}</p>
+                <div className="mt-8 pt-6 border-t border-[var(--eev-line)]">
+                  <p className="text-[13px] text-[var(--eev-ink)]">{name}</p>
+                  <p className="mt-0.5 text-[10px] uppercase tracking-[0.16em] text-[var(--eev-muted)]">{occasion}</p>
                 </div>
               </div>
             ))}
@@ -165,25 +216,37 @@ export default function OurWork() {
         </div>
       </section>
 
-      {/* Photo gallery */}
-      <section className="px-5 md:px-10 py-16 max-w-5xl mx-auto">
-        <SectionHeader eyebrow="Our work" title="Celebrations we've loved creating." className="mb-10" />
-        <WorkGallery />
-        <p className="mt-8 text-[12px] text-[var(--eev-stone)] text-center">
-          We share photographs only with family permission.
-        </p>
+      {/* ── CTA ── */}
+      <section className="bg-[var(--eev-forest)] text-[var(--eev-ivory)]">
+        <div className="mx-auto flex max-w-[1280px] flex-col items-start justify-between gap-8 px-5 py-16 md:flex-row md:items-center md:px-8 md:py-20">
+          <div>
+            <p className="text-[10px] uppercase tracking-[0.26em] text-[var(--eev-gold)]">Your celebration next</p>
+            <h2
+              className="mt-5 text-[clamp(2rem,3.5vw,2.8rem)] font-normal italic leading-tight"
+              style={serif}
+            >
+              Let us plan something memorable for you.
+            </h2>
+            <p className="mt-4 max-w-md text-[15px] leading-relaxed text-[var(--eev-ivory)]/70">
+              Tell us about your occasion and we will show you what we have done for similar families.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-4 shrink-0">
+            <Link
+              href="/contact"
+              className="inline-block bg-[var(--eev-gold)] text-[var(--eev-ink)] px-8 py-3.5 text-[11px] uppercase tracking-[0.2em] hover:bg-[var(--eev-ivory)] transition-colors duration-200"
+            >
+              Plan Your Celebration
+            </Link>
+            <Link
+              href="/celebrations"
+              className="inline-block border border-[var(--eev-ivory)]/40 text-[var(--eev-ivory)] px-8 py-3.5 text-[11px] uppercase tracking-[0.2em] hover:border-[var(--eev-ivory)] transition-colors duration-200"
+            >
+              Browse Occasions
+            </Link>
+          </div>
+        </div>
       </section>
-
-      <CTASection
-        eyebrow="Your celebration next"
-        title="Let us plan something memorable for you."
-        body="Tell us about your occasion and we will show you what we have done for similar families."
-        primaryLabel="Plan Your Celebration"
-        primaryHref="/plan"
-        secondaryLabel="Browse Occasions"
-        secondaryHref="/celebrations"
-        variant="forest"
-      />
     </>
   );
 }

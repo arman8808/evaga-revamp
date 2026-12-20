@@ -14,13 +14,13 @@ import { Suspense } from 'react';
 import Providers from './Providers';
 import ClientLayout from './ClientLayout';
 import Script from 'next/script';
-import { Outfit, Inter, Playfair_Display, Cormorant, Manrope } from 'next/font/google';
+import { Outfit, Inter, Playfair_Display, Cormorant, DM_Sans } from 'next/font/google';
 
 const outfit = Outfit({ subsets: ['latin'], variable: '--font-outfit', display: 'swap' });
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
 const playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-playfair', display: 'swap' });
 const cormorant = Cormorant({ subsets: ['latin'], variable: '--font-cormorant', weight: ['300','400','500','600'], display: 'swap' });
-const manrope = Manrope({ subsets: ['latin'], variable: '--font-manrope', weight: ['300','400','500','600','700'], display: 'swap' });
+const dmSans = DM_Sans({ subsets: ['latin'], variable: '--font-dm-sans', weight: ['300','400','500','600'], display: 'swap' });
 
 export const viewport = {
   width: 'device-width',
@@ -142,7 +142,7 @@ const organizationSchema = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${outfit.variable} ${inter.variable} ${playfair.variable} ${cormorant.variable} ${manrope.variable}`}>
+    <html lang="en" className={`${outfit.variable} ${inter.variable} ${playfair.variable} ${cormorant.variable} ${dmSans.variable}`}>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

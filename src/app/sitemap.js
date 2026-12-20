@@ -17,7 +17,7 @@ export default function sitemap() {
     { url: `${BASE}/our-world`,            ...P08 },
     { url: `${BASE}/our-work`,             ...P08 },
     { url: `${BASE}/the-eevagga-way`,      ...P08 },
-    { url: `${BASE}/reviews`,              ...P08 },
+    { url: `${BASE}/testimonials`,         ...P08 },
     { url: `${BASE}/faqs`,                 ...P07 },
     { url: `${BASE}/contact`,              ...P08 },
 

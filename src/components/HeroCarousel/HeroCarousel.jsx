@@ -6,34 +6,6 @@ import { fetchUserBanner } from '../../context/redux/slices/bannerSlice';
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_Aws_Image_BASE_URL || '';
 
-const STATIC_SLIDES = [
-  {
-    src: '/service-pages/birthday-gallery-1.png',
-    alt: 'An elegant evening celebration by Eevagga',
-    label: 'Forever Moments',
-  },
-  {
-    src: '/service-pages/baby-shower-gallery-1.png',
-    alt: 'Floral swing prepared for a baby shower celebration',
-    label: 'Welcoming Life',
-  },
-  {
-    src: '/service-pages/birthday-gallery-2.png',
-    alt: 'A birthday celebration setup with balloons and florals',
-    label: 'Growing Together',
-  },
-  {
-    src: '/service-pages/house-warming-hero.png',
-    alt: 'Flower garlands and a lamp at a housewarming entrance',
-    label: 'New Chapters',
-  },
-  {
-    src: '/service-pages/house-warming-gallery-1.png',
-    alt: 'A family ceremony with a floral mandap',
-    label: 'Faith & Traditions',
-  },
-];
-
 const INTERVAL = 5000;
 
 export default function HeroCarousel() {
@@ -49,14 +21,13 @@ export default function HeroCarousel() {
   const dbSlides = (userBanner || [])
     .filter((b) => b?.BannerUrl)
     .map((b) => ({
-      src: BASE_URL + b.BannerUrl,
+      src: b.BannerUrl.startsWith('http') ? b.BannerUrl : BASE_URL + b.BannerUrl,
       alt: b.altText || 'Celebration by Eevagga',
       label: b.altText || '',
       preview: b.bannerPreview,
     }));
 
-  const [useStatic, setUseStatic] = useState(false);
-  const slides = (!useStatic && dbSlides.length > 0) ? dbSlides : STATIC_SLIDES;
+  const slides = dbSlides;
 
   const [current, setCurrent] = useState(0);
   const [progress, setProgress] = useState(0);
@@ -85,6 +56,10 @@ export default function HeroCarousel() {
 
   const goTo = (i) => { setCurrent(i); setProgress(0); };
 
+  if (slides.length === 0) return (
+    <div className="relative h-[55vw] min-h-[320px] md:h-auto md:flex-1 bg-[var(--eev-cream)]" />
+  );
+
   return (
     <div
       className="relative h-[55vw] min-h-[320px] overflow-hidden md:h-auto md:flex-1 select-none"
@@ -93,15 +68,6 @@ export default function HeroCarousel() {
     >
       {/* slides */}
       <AnimatePresence initial={false}>
-        {!useStatic && slides[current].preview && (
-          <img
-            key={current + '-preview'}
-            src={slides[current].preview?.src || slides[current].preview}
-            alt=""
-            aria-hidden="true"
-            className="absolute inset-0 h-full w-full object-cover object-center blur-md scale-105"
-          />
-        )}
         <motion.img
           key={current}
           src={slides[current].src}
@@ -111,45 +77,50 @@ export default function HeroCarousel() {
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.9, ease: 'easeInOut' }}
-          onError={() => setUseStatic(true)}
         />
       </AnimatePresence>
 
-      {/* dark gradient overlay at bottom */}
-      <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/55 to-transparent pointer-events-none" />
+      {/* gradient overlay */}
+      <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black/50 to-transparent pointer-events-none" />
 
-      {/* label */}
-      <AnimatePresence mode="wait">
-        <motion.p
-          key={current + '-label'}
-          className="absolute bottom-12 left-5 md:left-8 text-[10px] uppercase tracking-[0.24em] text-white/80"
-          initial={{ opacity: 0, y: 6 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -4 }}
-          transition={{ duration: 0.4 }}
-        >
-          {slides[current].label}
-        </motion.p>
-      </AnimatePresence>
+      {/* slide counter — top right */}
+      <div className="absolute top-6 right-6 flex items-center gap-2">
+        <span className="text-[10px] tracking-[0.2em] text-white/70 tabular-nums">
+          {String(current + 1).padStart(2, '0')} / {String(slides.length).padStart(2, '0')}
+        </span>
+      </div>
 
-      {/* dot navigation */}
-      <div className="absolute bottom-5 right-5 md:right-6 flex items-center gap-2">
-        {slides.map((_, i) => (
-          <button
-            key={i}
-            onClick={() => goTo(i)}
-            aria-label={`Go to slide ${i + 1}`}
-            className={`h-1.5 rounded-full transition-all duration-300 ${
-              i === current
-                ? 'w-6 bg-white'
-                : 'w-1.5 bg-white/40 hover:bg-white/70'
-            }`}
-          />
-        ))}
+      {/* label + dots — bottom left */}
+      <div className="absolute bottom-7 left-5 md:left-8 flex items-end justify-between w-[calc(100%-2.5rem)] md:w-[calc(100%-4rem)]">
+        <AnimatePresence mode="wait">
+          <motion.p
+            key={current + '-label'}
+            className="text-[9.5px] uppercase tracking-[0.26em] text-white/70"
+            initial={{ opacity: 0, y: 5 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.35 }}
+          >
+            {slides[current].label}
+          </motion.p>
+        </AnimatePresence>
+
+        <div className="flex items-center gap-1.5">
+          {slides.map((_, i) => (
+            <button
+              key={i}
+              onClick={() => goTo(i)}
+              aria-label={`Go to slide ${i + 1}`}
+              className={`h-[2px] rounded-full transition-all duration-300 ${
+                i === current ? 'w-6 bg-white' : 'w-2 bg-white/35 hover:bg-white/60'
+              }`}
+            />
+          ))}
+        </div>
       </div>
 
       {/* progress bar */}
-      <div className="absolute bottom-0 inset-x-0 h-[2px] bg-white/10">
+      <div className="absolute bottom-0 inset-x-0 h-[1px] bg-white/10">
         <div
           className="h-full bg-[var(--eev-gold)] transition-none"
           style={{ width: `${progress}%` }}

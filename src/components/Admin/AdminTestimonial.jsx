@@ -76,6 +76,7 @@ function AdminTestimonial() {
         setEditingTestimonial(data);
         setValue("name", data.name);
         setValue("title", data.title);
+        setValue("location", data.location);
         setValue("testimonial", data.testimonial);
         setValue("status", String(data.status));
         if (data.image) {
@@ -92,7 +93,8 @@ function AdminTestimonial() {
     const onSubmit = async (data) => {
         const formData = new FormData();
         formData.append("name", data.name);
-        formData.append("title", data.title);
+        formData.append("title", data.title || "");
+        formData.append("location", data.location || "");
         formData.append("testimonial", data.testimonial);
         formData.append("status", data.status);
         if (imageFile) {
@@ -130,26 +132,11 @@ function AdminTestimonial() {
 
     const columns = [
         { label: "No", key: "index", render: (_, i) => (page - 1) * 10 + i + 1 },
-        {
-            label: "Image",
-            key: "image",
-            render: (row) =>
-                row.image ? (
-                    <img
-                        src={
-                            row.image.startsWith("http")
-                                ? row.image
-                                : process.env.NEXT_PUBLIC_API_Aws_Image_BASE_URL + row.image
-                        }
-                        alt={row.name}
-                        className="h-[3rem] w-[3rem] object-cover rounded-full mx-auto"
-                    />
-                ) : (
-                    "N/A"
-                ),
-        },
+        // Image column — commented out
+        // { label: "Image", key: "image", render: (row) => row.image ? <img src={row.image.startsWith("http") ? row.image : process.env.NEXT_PUBLIC_API_Aws_Image_BASE_URL + row.image} alt={row.name} className="h-[3rem] w-[3rem] object-cover rounded-full mx-auto" /> : "N/A" },
         { label: "Name", key: "name" },
-        { label: "Title", key: "title" },
+        { label: "Event Type", key: "title", render: (row) => row.title || "—" },
+        { label: "Location", key: "location", render: (row) => row.location || "—" },
         {
             label: "Testimonial",
             key: "testimonial",
@@ -237,7 +224,7 @@ function AdminTestimonial() {
                 {(modalType === "addTestimonial" ||
                     modalType === "editTestimonial") && (
                         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-                            {/* Image Upload */}
+                            {/* Image Upload — commented out
                             <div>
                                 <label className="block text-sm font-medium text-[var(--eev-ink)] mb-1">
                                     Image
@@ -256,6 +243,7 @@ function AdminTestimonial() {
                                     />
                                 )}
                             </div>
+                            */}
 
                             {/* Name */}
                             <div>
@@ -278,19 +266,27 @@ function AdminTestimonial() {
                             {/* Title */}
                             <div>
                                 <label className="block text-sm font-medium text-[var(--eev-ink)] mb-1">
-                                    Title
+                                    Event Type <span className="text-[var(--eev-muted)] font-normal">(optional)</span>
                                 </label>
                                 <input
                                     type="text"
-                                    {...register("title", { required: "Title is required" })}
+                                    {...register("title")}
                                     className="mt-1 block w-full px-3 py-2 border border-[var(--eev-line)] rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-[var(--eev-forest)] focus:border-transparent"
-                                    placeholder="E.g. Event Planner, Corporate Client"
+                                    placeholder="E.g. Birthday Celebration, Baby Shower"
                                 />
-                                {errors.title && (
-                                    <p className="text-sm text-red-500 mt-1">
-                                        {errors.title.message}
-                                    </p>
-                                )}
+                            </div>
+
+                            {/* Location */}
+                            <div>
+                                <label className="block text-sm font-medium text-[var(--eev-ink)] mb-1">
+                                    Location <span className="text-[var(--eev-muted)] font-normal">(optional)</span>
+                                </label>
+                                <input
+                                    type="text"
+                                    {...register("location")}
+                                    className="mt-1 block w-full px-3 py-2 border border-[var(--eev-line)] rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-[var(--eev-forest)] focus:border-transparent"
+                                    placeholder="E.g. Koramangala, Bangalore"
+                                />
                             </div>
 
                             {/* Testimonial Text */}

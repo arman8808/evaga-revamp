@@ -30,7 +30,7 @@ const company = [
   { label: "Our World",        path: "/our-world" },
   { label: "Our Work",         path: "/our-work" },
   { label: "The Eevagga Way",  path: "/the-eevagga-way" },
-  { label: "Reviews",          path: "/reviews" },
+  { label: "Testimonials",      path: "/testimonials" },
   { label: "Blogs",            path: "/blogs" },
   { label: "Press Releases",   path: "/press-releases" },
   { label: "FAQs",             path: "/faqs" },
@@ -88,9 +88,9 @@ export default function Footer() {
 
         {/* Brand */}
         <div className="md:col-span-2">
-          <p className="text-[18px] tracking-[0.28em]" style={serif}>EEVAGGA</p>
-          <p className="mt-1 text-[9px] uppercase tracking-[0.18em] text-[var(--eev-ivory)]/50">
-            A celebration brand you can trust
+          <p className="text-[18px] tracking-[0.3em]" style={serif}>EEVAGGA</p>
+          <p className="mt-1 text-[8.5px] uppercase tracking-[0.22em] text-[var(--eev-ivory)]/50">
+            Bengaluru · Celebration Brand
           </p>
           <p className="mt-5 max-w-[20rem] text-[13.5px] leading-[1.75] text-[var(--eev-ivory)]/65">
             Bengaluru's end-to-end celebration company for life's most meaningful moments — design, food, gifting and venues, all under one trusted brand.

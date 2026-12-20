@@ -9,6 +9,8 @@ const commonApis = {
   getAbout1banner: () => apiService.get(apiEndpoints.common.getAbout1banner()),
   getOurServicesBanner: () =>
     apiService.get(apiEndpoints.common.getOurServicesBanner()),
+  getCollectionBanners: () =>
+    apiService.get(apiEndpoints.common.getCollectionBanners()),
   addToWaitlist: (formdata) =>
     apiService.post(apiEndpoints.common.addtowaitlist, formdata),
   addFeedBack: (formdata) =>
