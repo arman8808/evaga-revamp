@@ -1,33 +1,43 @@
 'use client';
 import { useEffect, useState, useCallback } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { useDispatch, useSelector } from 'react-redux';
-import { fetchUserBanner } from '../../context/redux/slices/bannerSlice';
-
-const BASE_URL = process.env.NEXT_PUBLIC_API_Aws_Image_BASE_URL || '';
+// import { useDispatch, useSelector } from 'react-redux';
+// import { fetchUserBanner } from '../../context/redux/slices/bannerSlice';
+// const BASE_URL = process.env.NEXT_PUBLIC_API_Aws_Image_BASE_URL || '';
 
 const INTERVAL = 5000;
 
+const STATIC_SLIDES = [
+  { src: 'https://ik.imagekit.io/foqnby5dt/eevagga-hero/floral-mandap-stage_0VQQo_QjPX.jpg',      alt: 'Floral mandap stage',          label: 'Floral Mandap Stage' },
+  { src: 'https://ik.imagekit.io/foqnby5dt/eevagga-hero/colorful-birthday-setup_gfXW8agXJ.jpg',   alt: 'Colourful birthday setup',      label: 'Birthday Celebration' },
+  { src: 'https://ik.imagekit.io/foqnby5dt/eevagga-hero/wedding-entrance-flowers_QHvQSMAPf.jpg',  alt: 'Wedding entrance with flowers', label: 'Wedding Entrance' },
+  { src: 'https://ik.imagekit.io/foqnby5dt/eevagga-hero/elegant-table-flowers_7ytx6PBrkG.jpg',    alt: 'Elegant floral table setup',    label: 'Elegant Table Florals' },
+  { src: 'https://ik.imagekit.io/foqnby5dt/eevagga-hero/baby-shower-pink_C-dysle5F.jpg',          alt: 'Baby shower decoration',        label: 'Baby Shower' },
+  { src: 'https://ik.imagekit.io/foqnby5dt/eevagga-hero/birthday-balloon-arch_DyLgMajOB.jpg',     alt: 'Birthday balloon arch',         label: 'Birthday Balloon Arch' },
+  { src: 'https://ik.imagekit.io/foqnby5dt/eevagga-hero/housewarming-lamp_AwpGqIffk-.jpg',        alt: 'Housewarming lamp and flowers', label: 'Housewarming Ceremony' },
+  { src: 'https://ik.imagekit.io/foqnby5dt/eevagga-hero/festive-string-lights_Hiv9W9kVB8.jpg',    alt: 'Festive string lights',         label: 'Festive Lighting' },
+  { src: 'https://ik.imagekit.io/foqnby5dt/eevagga-hero/indian-celebration-gold_ICZmGdNmsE.jpg',  alt: 'Indian celebration gold decor', label: 'Indian Celebration' },
+  { src: 'https://ik.imagekit.io/foqnby5dt/eevagga-hero/luxury-event-flowers_KgHnPspdey.jpg',     alt: 'Luxury event florals',          label: 'Luxury Event Florals' },
+];
+
 export default function HeroCarousel() {
-  const dispatch = useDispatch();
-  const { userBanner } = useSelector((state) => state.banner);
+  // API-driven slides — uncomment when ready to wire back to backend
+  // const dispatch = useDispatch();
+  // const { userBanner } = useSelector((state) => state.banner);
+  // useEffect(() => {
+  //   if (!userBanner || userBanner.length === 0) dispatch(fetchUserBanner());
+  // }, [dispatch, userBanner]);
+  // const dbSlides = (userBanner || [])
+  //   .filter((b) => b?.BannerUrl)
+  //   .map((b) => ({
+  //     src: b.BannerUrl.startsWith('http') ? b.BannerUrl : BASE_URL + b.BannerUrl,
+  //     alt: b.altText || 'Celebration by Eevagga',
+  //     label: b.altText || '',
+  //     preview: b.bannerPreview,
+  //   }));
+  // const slides = dbSlides;
 
-  useEffect(() => {
-    if (!userBanner || userBanner.length === 0) {
-      dispatch(fetchUserBanner());
-    }
-  }, [dispatch, userBanner]);
-
-  const dbSlides = (userBanner || [])
-    .filter((b) => b?.BannerUrl)
-    .map((b) => ({
-      src: b.BannerUrl.startsWith('http') ? b.BannerUrl : BASE_URL + b.BannerUrl,
-      alt: b.altText || 'Celebration by Eevagga',
-      label: b.altText || '',
-      preview: b.bannerPreview,
-    }));
-
-  const slides = dbSlides;
+  const slides = STATIC_SLIDES;
 
   const [current, setCurrent] = useState(0);
   const [progress, setProgress] = useState(0);

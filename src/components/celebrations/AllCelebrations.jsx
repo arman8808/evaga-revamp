@@ -4,33 +4,39 @@ import Link from 'next/link';
 import { PageHeader, CollectionCard, SectionHeader, CTASection } from '../eevagga';
 import { collections as staticCollections } from '../../data/celebrations';
 import sitePageApi from '../../services/sitePageApi';
-import commonApis from '../../services/commonApis';
+// import commonApis from '../../services/commonApis';
+// const BASE_URL = process.env.NEXT_PUBLIC_API_Aws_Image_BASE_URL || '';
 
-const BASE_URL = process.env.NEXT_PUBLIC_API_Aws_Image_BASE_URL || '';
+const COLLECTION_IMAGES = {
+  'welcoming-life':  'https://ik.imagekit.io/foqnby5dt/eevagga-hero/baby-shower-pink_C-dysle5F.jpg',
+  'growing-together':'https://ik.imagekit.io/foqnby5dt/eevagga-hero/colorful-birthday-setup_gfXW8agXJ.jpg',
+  'faith-traditions':'https://ik.imagekit.io/foqnby5dt/eevagga-hero/floral-mandap-stage_0VQQo_QjPX.jpg',
+  'new-chapters':    'https://ik.imagekit.io/foqnby5dt/eevagga-hero/housewarming-lamp_AwpGqIffk-.jpg',
+  'forever-moments': 'https://ik.imagekit.io/foqnby5dt/eevagga-hero/wedding-entrance-flowers_QHvQSMAPf.jpg',
+};
 
 export default function AllCelebrations() {
   const [db, setDb] = useState(null);
-  const [imageMap, setImageMap] = useState({});
+  // const [imageMap, setImageMap] = useState({});
 
   useEffect(() => {
     sitePageApi.getPage('celebrations')
       .then(r => { if (r?.success && r.data) setDb(r.data); })
       .catch(() => {});
 
-    commonApis.getCollectionBanners()
-      .then(res => {
-        const banners = res?.data?.banners || [];
-        const map = {};
-        banners.forEach(b => {
-          if (b.categoryId && b.BannerUrl) {
-            map[b.categoryId] = b.BannerUrl.startsWith('http')
-              ? b.BannerUrl
-              : BASE_URL + b.BannerUrl;
-          }
-        });
-        setImageMap(map);
-      })
-      .catch(() => {});
+    // API-driven collection images — uncomment when ready to wire back to backend
+    // commonApis.getCollectionBanners()
+    //   .then(res => {
+    //     const banners = res?.data?.banners || [];
+    //     const map = {};
+    //     banners.forEach(b => {
+    //       if (b.categoryId && b.BannerUrl) {
+    //         map[b.categoryId] = b.BannerUrl.startsWith('http') ? b.BannerUrl : BASE_URL + b.BannerUrl;
+    //       }
+    //     });
+    //     setImageMap(map);
+    //   })
+    //   .catch(() => {});
   }, []);
 
   const header      = db?.header || {};
@@ -61,7 +67,7 @@ export default function AllCelebrations() {
               eyebrow={col.eyebrow}
               title={col.title}
               description={col.description}
-              image={imageMap[col.slug] || null}
+              image={COLLECTION_IMAGES[col.slug] || null}
             />
           ))}
         </div>

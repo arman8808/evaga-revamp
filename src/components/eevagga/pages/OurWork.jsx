@@ -1,9 +1,21 @@
 'use client';
-import { useState, useEffect } from 'react';
+// import { useState, useEffect } from 'react'; // needed when API is re-enabled
 import Link from 'next/link';
-import commonApis from '../../../services/commonApis';
+// import commonApis from '../../../services/commonApis';
+// const BASE_URL = process.env.NEXT_PUBLIC_API_Aws_Image_BASE_URL || '';
 
-const BASE_URL = process.env.NEXT_PUBLIC_API_Aws_Image_BASE_URL || '';
+const STATIC_GALLERY = [
+  { src: 'https://ik.imagekit.io/foqnby5dt/eevagga-hero/floral-mandap-stage_0VQQo_QjPX.jpg',     alt: 'Floral mandap stage',          category: 'Weddings' },
+  { src: 'https://ik.imagekit.io/foqnby5dt/eevagga-hero/colorful-birthday-setup_gfXW8agXJ.jpg',   alt: 'Colourful birthday setup',      category: 'Birthdays' },
+  { src: 'https://ik.imagekit.io/foqnby5dt/eevagga-hero/wedding-entrance-flowers_QHvQSMAPf.jpg',  alt: 'Wedding entrance with flowers', category: 'Weddings' },
+  { src: 'https://ik.imagekit.io/foqnby5dt/eevagga-hero/elegant-table-flowers_7ytx6PBrkG.jpg',    alt: 'Elegant floral table',          category: 'Events' },
+  { src: 'https://ik.imagekit.io/foqnby5dt/eevagga-hero/baby-shower-pink_C-dysle5F.jpg',          alt: 'Baby shower decoration',        category: 'Baby Showers' },
+  { src: 'https://ik.imagekit.io/foqnby5dt/eevagga-hero/birthday-balloon-arch_DyLgMajOB.jpg',     alt: 'Birthday balloon arch',         category: 'Birthdays' },
+  { src: 'https://ik.imagekit.io/foqnby5dt/eevagga-hero/housewarming-lamp_AwpGqIffk-.jpg',        alt: 'Housewarming lamp and flowers', category: 'Housewarmings' },
+  { src: 'https://ik.imagekit.io/foqnby5dt/eevagga-hero/festive-string-lights_Hiv9W9kVB8.jpg',    alt: 'Festive string lights',         category: 'Events' },
+  { src: 'https://ik.imagekit.io/foqnby5dt/eevagga-hero/indian-celebration-gold_ICZmGdNmsE.jpg',  alt: 'Indian celebration gold decor', category: 'Engagements' },
+  { src: 'https://ik.imagekit.io/foqnby5dt/eevagga-hero/luxury-event-flowers_KgHnPspdey.jpg',     alt: 'Luxury event florals',          category: 'Anniversaries' },
+];
 
 const serif = { fontFamily: 'var(--font-cormorant), Georgia, serif' };
 
@@ -50,50 +62,32 @@ const testimonials = [
 ];
 
 function WorkGallery() {
-  const [items, setItems] = useState(undefined); // undefined = loading
+  // API-driven gallery — uncomment when ready to wire back to backend
+  // const [items, setItems] = useState(undefined);
+  // useEffect(() => {
+  //   commonApis.getGalleryForUser()
+  //     .then((res) => {
+  //       const list = res?.data?.data || res?.data?.galleries || [];
+  //       setItems(list.filter((g) => g?.originalImage && !g.originalImage.includes('s3.amazonaws.com')));
+  //     })
+  //     .catch(() => setItems([]));
+  // }, []);
+  // if (items === undefined) {
+  //   return (
+  //     <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+  //       {Array.from({ length: 8 }).map((_, i) => (
+  //         <div key={i} className="aspect-[3/4] rounded-2xl bg-[var(--eev-champagne)] animate-pulse" />
+  //       ))}
+  //     </div>
+  //   );
+  // }
+  // const srcs = items.slice(0, 12).map((g) => ({
+  //   src: g.originalImage.startsWith('http') ? g.originalImage : BASE_URL + g.originalImage,
+  //   alt: g.altText || 'Celebration by Eevagga',
+  //   category: g.category || '',
+  // }));
 
-  useEffect(() => {
-    commonApis.getGalleryForUser()
-      .then((res) => {
-        const list = res?.data?.data || res?.data?.galleries || [];
-        setItems(
-          list.filter((g) => {
-            if (!g?.originalImage) return false;
-            // skip old S3 URLs — only keep ImageKit or relative paths
-            if (g.originalImage.includes('s3.amazonaws.com')) return false;
-            return true;
-          })
-        );
-      })
-      .catch(() => setItems([]));
-  }, []);
-
-  // Loading state
-  if (items === undefined) {
-    return (
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
-        {Array.from({ length: 8 }).map((_, i) => (
-          <div key={i} className="aspect-[3/4] rounded-2xl bg-[var(--eev-champagne)] animate-pulse" />
-        ))}
-      </div>
-    );
-  }
-
-  // No images yet — clean placeholder, not static fallback
-  if (items.length < 4) {
-    return (
-      <div className="border border-dashed border-[var(--eev-line)] rounded-sm py-20 text-center">
-        <p className="text-[13px] text-[var(--eev-muted)]">Our gallery is being curated.</p>
-        <p className="mt-1 text-[12px] text-[var(--eev-stone)]">New celebration photographs will appear here shortly.</p>
-      </div>
-    );
-  }
-
-  const srcs = items.slice(0, 12).map((g) => ({
-    src: g.originalImage.startsWith('http') ? g.originalImage : BASE_URL + g.originalImage,
-    alt: g.altText || 'Celebration by Eevagga',
-    category: g.category || '',
-  }));
+  const srcs = STATIC_GALLERY;
 
   return (
     <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">

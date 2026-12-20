@@ -15,23 +15,40 @@ function normalize(t) {
   };
 }
 
+const QUOTE_LIMIT = 180;
+
+function TestimonialCard({ t }) {
+  const isLong = t.quote.length > QUOTE_LIMIT;
+  const [expanded, setExpanded] = useState(false);
+  const displayQuote = isLong && !expanded ? t.quote.slice(0, QUOTE_LIMIT).trimEnd() + '…' : t.quote;
+
+  return (
+    <div className="border border-[var(--eev-line)] bg-[var(--eev-ivory)] p-8 flex flex-col hover:border-[var(--eev-gold)] transition-colors duration-300">
+      <span className="text-[2rem] text-[var(--eev-gold)] leading-none" aria-hidden="true">"</span>
+      <p className="mt-3 text-[15px] leading-[1.8] text-[var(--eev-stone)] flex-1">{displayQuote}</p>
+      {isLong && (
+        <button
+          onClick={() => setExpanded(!expanded)}
+          className="mt-3 self-start text-[11px] uppercase tracking-[0.16em] text-[var(--eev-forest)] border-b border-[var(--eev-forest)] pb-px hover:opacity-70 transition-opacity"
+        >
+          {expanded ? 'Read less ↑' : 'Read more ↓'}
+        </button>
+      )}
+      <div className="mt-8 border-t border-[var(--eev-line)] pt-5">
+        <p className="text-[13.5px] font-medium text-[var(--eev-ink)]">{t.name}</p>
+        {t.occasion && (
+          <p className="mt-0.5 text-[11px] uppercase tracking-[0.14em] text-[var(--eev-olive)]">{t.occasion}</p>
+        )}
+      </div>
+    </div>
+  );
+}
+
 function Cards({ items }) {
   return (
     <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {items.map((t, i) => (
-        <div
-          key={i}
-          className="border border-[var(--eev-line)] bg-[var(--eev-ivory)] p-8 flex flex-col hover:border-[var(--eev-gold)] transition-colors duration-300"
-        >
-          <span className="text-[2rem] text-[var(--eev-gold)] leading-none" aria-hidden="true">"</span>
-          <p className="mt-3 text-[15px] leading-[1.8] text-[var(--eev-stone)] flex-1">{t.quote}</p>
-          <div className="mt-8 border-t border-[var(--eev-line)] pt-5">
-            <p className="text-[13.5px] font-medium text-[var(--eev-ink)]">{t.name}</p>
-            {t.occasion && (
-              <p className="mt-0.5 text-[11px] uppercase tracking-[0.14em] text-[var(--eev-olive)]">{t.occasion}</p>
-            )}
-          </div>
-        </div>
+        <TestimonialCard key={i} t={t} />
       ))}
     </div>
   );

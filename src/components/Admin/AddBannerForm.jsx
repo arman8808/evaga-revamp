@@ -81,9 +81,23 @@ function AddBannerForm({ onSubmit }) {
           <MenuItem value="our services">Our Services</MenuItem>
           <MenuItem value="about1">About 1</MenuItem>
           <MenuItem value="about2">About 2</MenuItem>
+          <MenuItem value="collection">Collection</MenuItem>
         </Select>
       </FormControl>
 
+
+      {forType === "collection" && (
+        <FormControl fullWidth className="mb-4" required>
+          <InputLabel>Collection</InputLabel>
+          <Select value={category} onChange={(e) => setCategory(e.target.value)} required>
+            <MenuItem value="welcoming-life">Welcoming Life (Baby Showers · Naming Ceremonies)</MenuItem>
+            <MenuItem value="growing-together">Growing Together (Birthdays · Milestones)</MenuItem>
+            <MenuItem value="faith-traditions">Faith &amp; Traditions (Baptisms · Cultural Milestones)</MenuItem>
+            <MenuItem value="new-chapters">New Chapters (Housewarmings · Engagements)</MenuItem>
+            <MenuItem value="forever-moments">Forever Moments (Weddings · Anniversaries)</MenuItem>
+          </Select>
+        </FormControl>
+      )}
 
       <FormControl fullWidth className="mb-4" required>
         <InputLabel>Status</InputLabel>

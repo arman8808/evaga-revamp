@@ -1,13 +1,12 @@
 'use client';
-import { useState, useEffect } from "react";
+// import { useState, useEffect } from "react";
 import Link from "next/link";
 import { companyDetails } from "../utils/companyDetails";
 import FAQAccordion from "../components/eevagga/FAQAccordion";
 import HeroCarousel from "../components/HeroCarousel/HeroCarousel";
 import TestimonialsGrid from "../components/eevagga/TestimonialsGrid";
-import commonApis from "../services/commonApis";
-
-const BASE_URL = process.env.NEXT_PUBLIC_API_Aws_Image_BASE_URL || '';
+// import commonApis from "../services/commonApis";
+// const BASE_URL = process.env.NEXT_PUBLIC_API_Aws_Image_BASE_URL || '';
 
 const serif = { fontFamily: "var(--font-cormorant), 'Cormorant', Georgia, serif" };
 
@@ -27,8 +26,8 @@ const STATIC_COLLECTIONS = [
     sub: "Baby Showers · Naming Ceremonies · Annaprashan",
     text: "Intimate, floral, and made for the family in the room.",
     href: "/celebrations/welcoming-life",
-    image: "/service-pages/baby-shower-gallery-1.png",
-    alt: "Floral swing prepared for a baby shower celebration",
+    image: "https://ik.imagekit.io/foqnby5dt/eevagga-hero/baby-shower-pink_C-dysle5F.jpg",
+    alt: "Baby shower pink decoration",
   },
   {
     slug: "growing-together",
@@ -36,8 +35,8 @@ const STATIC_COLLECTIONS = [
     sub: "First Birthdays · Kids' Birthdays · Milestone Birthdays · Adult Birthdays",
     text: "A theme, a table, and a plan that lets the family stay in the moment.",
     href: "/celebrations/growing-together",
-    image: "/service-pages/birthday-gallery-2.png",
-    alt: "A birthday celebration setup with balloons and florals",
+    image: "https://ik.imagekit.io/foqnby5dt/eevagga-hero/colorful-birthday-setup_gfXW8agXJ.jpg",
+    alt: "Colourful birthday setup",
   },
   {
     slug: "faith-traditions",
@@ -45,8 +44,8 @@ const STATIC_COLLECTIONS = [
     sub: "Baptisms · Holy Communion · Half Saree Ceremonies · Cultural Milestones",
     text: "Cultural milestones kept properly, calmly, and beautifully.",
     href: "/celebrations/faith-traditions",
-    image: "/service-pages/house-warming-gallery-1.png",
-    alt: "A family ceremony with a floral mandap",
+    image: "https://ik.imagekit.io/foqnby5dt/eevagga-hero/floral-mandap-stage_0VQQo_QjPX.jpg",
+    alt: "Floral mandap stage",
   },
   {
     slug: "new-chapters",
@@ -54,8 +53,8 @@ const STATIC_COLLECTIONS = [
     sub: "Engagements · Housewarmings · Other New Beginnings",
     text: "Beginnings that deserve a door dressed properly and a house ready for guests.",
     href: "/celebrations/new-chapters",
-    image: "/service-pages/house-warming-hero.png",
-    alt: "Flower garlands and a lamp at a housewarming entrance",
+    image: "https://ik.imagekit.io/foqnby5dt/eevagga-hero/housewarming-lamp_AwpGqIffk-.jpg",
+    alt: "Housewarming lamp and flowers",
   },
   {
     slug: "forever-moments",
@@ -63,8 +62,8 @@ const STATIC_COLLECTIONS = [
     sub: "Weddings · Wedding Anniversaries · Vow Renewals",
     text: "Timeless tables, flowers, and a team that stays until the last guest leaves.",
     href: "/celebrations/forever-moments",
-    image: "/service-pages/birthday-gallery-1.png",
-    alt: "An elegant evening celebration",
+    image: "https://ik.imagekit.io/foqnby5dt/eevagga-hero/wedding-entrance-flowers_QHvQSMAPf.jpg",
+    alt: "Wedding entrance with flowers",
   },
 ];
 
@@ -103,10 +102,10 @@ const steps = [
 ];
 
 const STATIC_PORTFOLIO = [
-  { src: "/service-pages/baby-shower-gallery-1.png", caption: "Welcoming life, at home" },
-  { src: "/service-pages/house-warming-hero.png", caption: "A new chapter at the door" },
-  { src: "/service-pages/birthday-gallery-1.png", caption: "One year, beautifully celebrated" },
-  { src: "/service-pages/birthday-gallery-2.png", caption: "Growing together" },
+  { src: "https://ik.imagekit.io/foqnby5dt/eevagga-hero/floral-mandap-stage_0VQQo_QjPX.jpg",     caption: "Floral mandap stage" },
+  { src: "https://ik.imagekit.io/foqnby5dt/eevagga-hero/elegant-table-flowers_7ytx6PBrkG.jpg",   caption: "Elegant floral table" },
+  { src: "https://ik.imagekit.io/foqnby5dt/eevagga-hero/birthday-balloon-arch_DyLgMajOB.jpg",    caption: "Birthday balloon arch" },
+  { src: "https://ik.imagekit.io/foqnby5dt/eevagga-hero/luxury-event-flowers_KgHnPspdey.jpg",    caption: "Luxury event florals" },
 ];
 
 const faqs = [
@@ -141,46 +140,38 @@ function Eyebrow({ children, light = false }) {
 }
 
 export default function RevampHome() {
-  const [collections, setCollections] = useState(STATIC_COLLECTIONS);
-  const [portfolio, setPortfolio] = useState([]);
+  // API-driven state — uncomment when ready to wire back to backend
+  // const [collections, setCollections] = useState(STATIC_COLLECTIONS);
+  // const [portfolio, setPortfolio] = useState([]);
+  // useEffect(() => {
+  //   commonApis.getCollectionBanners()
+  //     .then(res => {
+  //       const banners = res?.data?.banners || [];
+  //       if (banners.length >= 3) {
+  //         const map = {};
+  //         banners.forEach(b => {
+  //           if (b.categoryId && b.BannerUrl) {
+  //             map[b.categoryId] = b.BannerUrl.startsWith('http') ? b.BannerUrl : BASE_URL + b.BannerUrl;
+  //           }
+  //         });
+  //         setCollections(STATIC_COLLECTIONS.map(c => ({ ...c, image: map[c.slug] || c.image })));
+  //       }
+  //     })
+  //     .catch(() => {});
+  //   commonApis.getGalleryForUser()
+  //     .then((res) => {
+  //       const list = res?.data?.data || res?.data?.galleries || [];
+  //       const valid = list.filter(g => g?.originalImage && !g.originalImage.includes('s3.amazonaws.com'));
+  //       setPortfolio(valid.slice(0, 4).map(g => ({
+  //         src: g.originalImage.startsWith('http') ? g.originalImage : BASE_URL + g.originalImage,
+  //         caption: g.altText || '',
+  //       })));
+  //     })
+  //     .catch(() => {});
+  // }, []);
 
-  useEffect(() => {
-    // Fetch collection banner images — sync homepage grid with /celebrations
-    commonApis.getCollectionBanners()
-      .then(res => {
-        const banners = res?.data?.banners || [];
-        if (banners.length >= 3) {
-          const map = {};
-          banners.forEach(b => {
-            if (b.categoryId && b.BannerUrl) {
-              map[b.categoryId] = b.BannerUrl.startsWith('http')
-                ? b.BannerUrl
-                : BASE_URL + b.BannerUrl;
-            }
-          });
-          setCollections(STATIC_COLLECTIONS.map(c => ({
-            ...c,
-            image: map[c.slug] || c.image,
-          })));
-        }
-      })
-      .catch(() => {});
-
-    commonApis.getGalleryForUser()
-      .then((res) => {
-        const list = res?.data?.data || res?.data?.galleries || [];
-        const valid = list.filter(
-          (g) => g?.originalImage && !g.originalImage.includes('s3.amazonaws.com')
-        );
-        setPortfolio(
-          valid.slice(0, 4).map((g) => ({
-            src: g.originalImage.startsWith('http') ? g.originalImage : BASE_URL + g.originalImage,
-            caption: g.altText || '',
-          }))
-        );
-      })
-      .catch(() => {});
-  }, []);
+  const collections = STATIC_COLLECTIONS;
+  const portfolio = STATIC_PORTFOLIO;
 
   return (
     <div className="bg-[var(--eev-ivory)] text-[var(--eev-ink)]">
@@ -403,26 +394,20 @@ export default function RevampHome() {
             </Link>
           </div>
 
-          {/* 2×2 grid — skeletons while loading */}
           <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-            {portfolio.length === 0
-              ? Array.from({ length: 4 }).map((_, i) => (
-                  <div key={i} className="aspect-[3/4] rounded-2xl bg-[var(--eev-cream)] animate-pulse" />
-                ))
-              : portfolio.map((img, i) => (
-                  <figure key={i} className="group overflow-hidden rounded-2xl bg-[var(--eev-cream)] shadow-sm hover:shadow-lg transition-shadow duration-500">
-                    <div className="aspect-[3/4] overflow-hidden rounded-2xl">
-                      <img src={img.src} alt={img.caption} loading="lazy"
-                        className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.06]" />
-                    </div>
-                    {img.caption && (
-                      <figcaption className="mt-2 px-1 text-[10px] uppercase tracking-[0.14em] text-[var(--eev-muted)]">
-                        {img.caption}
-                      </figcaption>
-                    )}
-                  </figure>
-                ))
-            }
+            {portfolio.map((img, i) => (
+              <figure key={i} className="group overflow-hidden rounded-2xl bg-[var(--eev-cream)] shadow-sm hover:shadow-lg transition-shadow duration-500">
+                <div className="aspect-[3/4] overflow-hidden rounded-2xl">
+                  <img src={img.src} alt={img.caption} loading="lazy"
+                    className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.06]" />
+                </div>
+                {img.caption && (
+                  <figcaption className="mt-2 px-1 text-[10px] uppercase tracking-[0.14em] text-[var(--eev-muted)]">
+                    {img.caption}
+                  </figcaption>
+                )}
+              </figure>
+            ))}
           </div>
         </div>
       </section>
